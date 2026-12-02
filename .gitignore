@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-journal
+.vscode/
+docs/API_DOCUMENTATION.txt
+reports/output/
