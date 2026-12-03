@@ -34,6 +34,12 @@ Median one-week-ahead prediction miss (lower is better):
 
 Reproduce (no API calls; needs a database with history): `python -m kalman.benchmark --final`
 
+## Limitations. 
+
+The listener filter's noise settings were tuned to minimize one-week-ahead prediction error, so it puts most of its weight on each new reading and the estimated level closely follows observed listeners. Growth carries little from week to week (φ ≈ 0.5, the edge of its search range), which means V reflects recent change rather than a lasting trend, and the model detects breakouts as they happen rather than predicting them. This is partly due to insufficient social media data available through the Chartmetric API.
+
+Editorial and release weeks are discounted only by making those readings less trusted, which isn't enough to separate playlist-driven listeners from organic growth, especially since Chartmetric's monthly listeners are a rolling 28-day count that already smooths and prolongs playlist effects. Next steps are to model the playlist boost as its own state, fix growth persistence instead of tuning it purely for short-term prediction, and backtest whether higher scores lead to more growth in the following months.
+
 ## Setup
 
 The data comes from the paid Chartmetric API; you need your own key. The database is not included.
@@ -73,6 +79,6 @@ reports/     local HTML report
 
 ## Roadmap
 
-- Forward test on weeks collected after the model was frozen.
+- Model the playlist boost as its own state
 - Backtest the score: did higher-scored artists grow more in the following months?
 - Post-level social data (views per post, posting frequency) to test social → streams properly.
